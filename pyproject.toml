@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turnfuzz"
+version = "0.1.0"
+description = "Model-free differential fuzzer, cut-set ddmin SSE chunk shrinker, and multi-turn template/prefix auditor for LLM tool-calling & serving stacks."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Krishna Bairagi" },
+]
+keywords = [
+    "llm",
+    "tool-calling",
+    "streaming",
+    "fuzzing",
+    "delta-debugging",
+    "chat-template",
+    "jinja2",
+    "vllm",
+    "sglang",
+    "ai-agents",
+    "devtools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = [
+    "jinja2>=3.1.4",
+    "pydantic>=2.9.0",
+    "rich>=13.9.0",
+    "typer>=0.12.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.115.0",
+    "mypy>=1.13.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+turnfuzz = "turnfuzz.cli:main"
+tf = "turnfuzz.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/krishna-bairagi/turnfuzz"
+Repository = "https://github.com/krishna-bairagi/turnfuzz"
+Issues = "https://github.com/krishna-bairagi/turnfuzz/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/turnfuzz"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.pytest_cache", "/.mypy_cache", "/.ruff_cache", "/.hypothesis", "/dist"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+packages = ["turnfuzz"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
